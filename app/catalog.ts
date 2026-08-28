@@ -108,7 +108,7 @@ const remainingVerifiedDetails = Object.fromEntries(Object.entries(remainingVeri
 
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(file)}?width=1600`;
 
-export const museumVisuals: Record<string, { imageUrl:string; imageCredit:string }> = {
+const museumVisualSources: Record<string, { imageUrl:string; imageCredit:string }> = {
   "shanghai-museum-east": { imageUrl:commons("The Bronze Gallery, Shanghai Museum East (20251026164213).jpg"), imageCredit:"Wikimedia Commons · Hpppp0527 / CC BY-SA 4.0" },
   "shanghai-natural-history-museum": { imageUrl:commons("Shanghai Natural History Museum (New) 01.JPG"), imageCredit:"Wikimedia Commons · SSYoung / CC BY-SA" },
   "west-bund-museum": { imageUrl:commons("West Bund Museum, Shanghai, Jun 2020.jpg"), imageCredit:"Wikimedia Commons · Lcsun / CC BY-SA 4.0" },
@@ -148,6 +148,13 @@ export const museumVisuals: Record<string, { imageUrl:string; imageCredit:string
   "fengxian-museum": { imageUrl:commons("Fengxian Museum.jpg"), imageCredit:"Wikimedia Commons · CC 授权" },
   "minhang-museum": { imageUrl:commons("Minhang Museum.jpg"), imageCredit:"Wikimedia Commons · CC 授权" },
 };
+
+export const museumVisuals: Record<string, { imageUrl:string; imageCredit:string }> = Object.fromEntries(
+  Object.entries(museumVisualSources).map(([slug, visual]) => [slug, {
+    ...visual,
+    imageUrl: `/images/museums/${slug}.${["site-first-cpc-congress", "shanghai-wood-culture-museum"].includes(slug) ? "png" : "jpg"}`,
+  }]),
+);
 
 const detailsWithoutVisuals = {
   ...museumDetails,

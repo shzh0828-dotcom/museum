@@ -6,22 +6,22 @@ import { FavoriteButton } from "./components/actions";
 
 const homepageVisuals: Record<string, { src: string; alt: string; credit: string }> = {
   hero: {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Shanghai%20Museum%20East%2020241201.jpg?width=1800",
+    src: "/images/home/hero-shanghai-museum-east.jpg",
     alt: "上海博物馆东馆建筑实景",
     credit: "上海博物馆东馆 · Nat4Eben / CC BY-SA 4.0",
   },
   "shanghai-museum-east": {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Shanghai%20Meseum%20East%20hall.jpg?width=1200",
+    src: "/images/home/shanghai-museum-east.jpg",
     alt: "上海博物馆东馆大厅实景",
     credit: "上海博物馆东馆 · Alexey Yakovlev / CC0",
   },
   "shanghai-natural-history-museum": {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Shanghai%20Natural%20History%20Museum%20%28New%29%2002.JPG?width=1200",
+    src: "/images/home/shanghai-natural-history-museum.jpg",
     alt: "上海自然博物馆新馆建筑实景",
     credit: "上海自然博物馆 · SSYoung / CC BY-SA 4.0",
   },
   "west-bund-museum": {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Appearance%20of%20west%20bund%20museum%20shanghai%2C%20June%202020.jpg?width=1200",
+    src: "/images/home/west-bund-museum.jpg",
     alt: "上海西岸美术馆建筑实景",
     credit: "西岸美术馆 · Lcsun / CC BY-SA 4.0",
   },
