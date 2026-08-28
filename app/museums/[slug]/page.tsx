@@ -2,6 +2,7 @@ import Link from "next/link";
 import { catalogMuseums, catalogDetails } from "../../catalog";
 import SiteHeader from "../../components/SiteHeader";
 import { FavoriteButton, InfoDialogButton } from "../../components/actions";
+import MuseumReviews from "../../components/MuseumReviews";
 
 export default async function MuseumPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -37,6 +38,7 @@ export default async function MuseumPage({ params }: { params: Promise<{ slug: s
         </div>
         <aside className="visit-card"><h2>参观信息</h2><dl><div><dt>建议时长</dt><dd>{museum.visitLabel}</dd></div><div><dt>票务</dt><dd>{detail.ticket}</dd></div><div><dt>开放时间</dt><dd>{detail.hours}</dd></div><div><dt>位置</dt><dd>{detail.address}</dd></div><div><dt>交通</dt><dd>{detail.transport}</dd></div>{detail.phone && <div><dt>咨询电话</dt><dd>{detail.phone}</dd></div>}</dl><h3 className="visit-tips-title">出发前提醒</h3><ul className="visit-tips">{detail.tips.map((tip) => <li key={tip}>{tip}</li>)}</ul><p>信息核验于 {detail.verifiedAt}</p><a className="source-link" href={detail.sourceUrl} target="_blank" rel="noreferrer">查看来源：{detail.sourceLabel} ↗</a></aside>
       </section>
+      <MuseumReviews museumSlug={museum.slug} museumName={museum.name} />
     </main>
   );
 }

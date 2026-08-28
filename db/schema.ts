@@ -119,3 +119,39 @@ export const routeStops = sqliteTable("route_stops", {
 }, (table) => [
   uniqueIndex("idx_route_stops_position").on(table.routeId, table.position),
 ]);
+
+export const communityUsers = sqliteTable("community_users", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  phone: text("phone").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  passwordSalt: text("password_salt").notNull(),
+  passwordIterations: integer("password_iterations").notNull().default(210000),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [uniqueIndex("idx_community_users_phone").on(table.phone)]);
+
+export const communitySessions = sqliteTable("community_sessions", {
+  tokenHash: text("token_hash").primaryKey(),
+  userId: integer("user_id").notNull().references(() => communityUsers.id, { onDelete: "cascade" }),
+  expiresAt: text("expires_at").notNull(),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [index("idx_community_sessions_user").on(table.userId), index("idx_community_sessions_expiry").on(table.expiresAt)]);
+
+export const museumReviews = sqliteTable("museum_reviews", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  museumSlug: text("museum_slug").notNull(),
+  userId: integer("user_id").notNull().references(() => communityUsers.id, { onDelete: "cascade" }),
+  rating: integer("rating").notNull(),
+  comment: text("comment").notNull(),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  uniqueIndex("idx_museum_reviews_user_museum").on(table.userId, table.museumSlug),
+  index("idx_museum_reviews_museum_updated").on(table.museumSlug, table.updatedAt),
+]);
+
+export const communityLoginAttempts = sqliteTable("community_login_attempts", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  phone: text("phone").notNull(),
+  ipAddress: text("ip_address").notNull(),
+  attemptedAt: text("attempted_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [index("idx_login_attempts_phone_ip_time").on(table.phone, table.ipAddress, table.attemptedAt)]);
